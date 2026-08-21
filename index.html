@@ -1,1398 +1,312 @@
-============================================================
-FILE: index.html
-============================================================
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Harbor Roast Coffee – freshly roasted beans, handcrafted drinks, and a warm place to gather.">
-  <title>Harbor Roast Coffee | Home</title>
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+  <title>Harbor Roast Coffee</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #faf7f2;
+      color: #2c2418;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      background: white;
+      border-bottom: 1px solid #e8dfd4;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 60px;
+    }
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    nav ul {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+    nav a {
+      color: #6b5e4e;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    nav a:hover, nav a.active { color: #6f4e37; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(rgba(44,36,24,0.6), rgba(44,36,24,0.6)),
+                  linear-gradient(135deg, #5c4033, #8b6f47);
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .hero h1 { font-size: 2.5rem; margin-bottom: 15px; }
+    .hero p { font-size: 1.15rem; margin-bottom: 25px; opacity: 0.95; }
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      margin: 5px;
+      cursor: pointer;
+    }
+    .btn-primary { background: #6f4e37; color: white; }
+    .btn-primary:hover { background: #4a3424; }
+    .btn-outline {
+      border: 2px solid white;
+      color: white;
+    }
+    .btn-outline:hover { background: white; color: #6f4e37; }
+
+    /* Sections */
+    section { padding: 60px 0; }
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 40px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+    .card .icon { font-size: 2.2rem; margin-bottom: 12px; }
+    .card h3 { margin-bottom: 10px; }
+    .card p { color: #6b5e4e; font-size: 0.95rem; }
+
+    /* Menu */
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px dashed #e8dfd4;
+    }
+    .menu-item .name { font-weight: 600; }
+    .menu-item .desc { font-size: 0.9rem; color: #6b5e4e; }
+    .menu-item .price { font-weight: 600; color: #6f4e37; }
+
+    /* About */
+    .about-text {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      color: #6b5e4e;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .info h3 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: #6b5e4e;
+      margin-bottom: 8px;
+    }
+    form input, form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #e8dfd4;
+      border-radius: 8px;
+      font-family: inherit;
+    }
+    form button {
+      background: #6f4e37;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      background: #2c2418;
+      color: #e8dfd4;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    /* Page switching */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    @media (max-width: 700px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      nav ul { gap: 15px; font-size: 0.9rem; }
+      .hero h1 { font-size: 1.9rem; }
+    }
+  </style>
 </head>
 <body>
-  <header class="site-header">
+
+  <header>
     <div class="container header-inner">
-      <a href="index.html" class="logo">
-        <span class="logo-icon">☕</span>
-        <span class="logo-text">Harbor Roast</span>
-      </a>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav">
+      <div class="logo">☕ Harbor Roast</div>
+      <nav>
         <ul>
-          <li><a href="index.html" class="active">Home</a></li>
-          <li><a href="menu.html">Menu</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a onclick="show('home')" class="active" id="nav-home">Home</a></li>
+          <li><a onclick="show('menu')" id="nav-menu">Menu</a></li>
+          <li><a onclick="show('about')" id="nav-about">About</a></li>
+          <li><a onclick="show('contact')" id="nav-contact">Contact</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main>
+  <!-- HOME -->
+  <div id="home" class="page active">
     <section class="hero">
-      <div class="container hero-content">
-        <h1>Start Your Day with Harbor Roast</h1>
-        <p>Small-batch roasted coffee, carefully brewed, served with care.</p>
-        <div class="hero-actions">
-          <a href="menu.html" class="btn btn-primary">View Menu</a>
-          <a href="contact.html" class="btn btn-outline">Find Us</a>
-        </div>
-      </div>
+      <h1>Start Your Day with Harbor Roast</h1>
+      <p>Small-batch roasted coffee, carefully brewed, served with care.</p>
+      <a class="btn btn-primary" onclick="show('menu')">View Menu</a>
+      <a class="btn btn-outline" onclick="show('contact')">Find Us</a>
     </section>
 
-    <section class="features">
+    <section>
       <div class="container">
         <h2 class="section-title">Why Harbor Roast?</h2>
-        <div class="feature-grid">
-          <article class="feature-card">
-            <div class="feature-icon">🔥</div>
+        <div class="features">
+          <div class="card">
+            <div class="icon">🔥</div>
             <h3>Freshly Roasted</h3>
-            <p>Beans roasted in small batches every week so every cup tastes bright and full of character.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon">🌱</div>
+            <p>Beans roasted in small batches every week for the best flavor.</p>
+          </div>
+          <div class="card">
+            <div class="icon">🌱</div>
             <h3>Ethically Sourced</h3>
-            <p>We work with farmers who care about quality and sustainability. Traceable origins on every bag.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon">🏠</div>
+            <p>We work with farmers who care about quality and sustainability.</p>
+          </div>
+          <div class="card">
+            <div class="icon">🏠</div>
             <h3>Neighborhood Hub</h3>
-            <p>A calm space for remote work, quiet conversations, or simply watching the world go by.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="highlight">
-      <div class="container highlight-inner">
-        <div class="highlight-text">
-          <h2>Seasonal Special</h2>
-          <p class="highlight-name">Harbor Fog Latte</p>
-          <p>Our signature oat milk latte with a touch of vanilla and sea salt. Smooth, slightly sweet, and perfect for cool mornings.</p>
-          <a href="menu.html" class="btn btn-primary">See Full Menu</a>
-        </div>
-        <div class="highlight-visual">
-          <div class="coffee-cup">
-            <div class="cup-body"></div>
-            <div class="cup-handle"></div>
-            <div class="steam"></div>
+            <p>A calm space for work, meetings, or just relaxing with a good cup.</p>
           </div>
         </div>
       </div>
     </section>
+  </div>
 
-    <section class="cta">
+  <!-- MENU -->
+  <div id="menu" class="page">
+    <section class="hero" style="padding: 50px 20px;">
+      <h1>Our Menu</h1>
+      <p>Everything made to order</p>
+    </section>
+    <section>
       <div class="container">
-        <h2>Come Sit With Us</h2>
-        <p>Open daily. Wi-Fi, power outlets, and plenty of natural light.</p>
-        <a href="contact.html" class="btn btn-primary">Get Directions</a>
+        <h3 style="color:#6f4e37; margin-bottom:15px;">Espresso Bar</h3>
+        <div class="menu-item"><div><div class="name">Espresso</div><div class="desc">Double shot, rich and balanced</div></div><div class="price">$3.50</div></div>
+        <div class="menu-item"><div><div class="name">Americano</div><div class="desc">Espresso + hot water</div></div><div class="price">$4.00</div></div>
+        <div class="menu-item"><div><div class="name">Cappuccino</div><div class="desc">Espresso, steamed milk, foam</div></div><div class="price">$4.75</div></div>
+        <div class="menu-item"><div><div class="name">Latte</div><div class="desc">Espresso with silky steamed milk</div></div><div class="price">$5.00</div></div>
+        <div class="menu-item"><div><div class="name">Harbor Fog Latte</div><div class="desc">Oat milk, vanilla, sea salt</div></div><div class="price">$5.75</div></div>
+        <div class="menu-item"><div><div class="name">Mocha</div><div class="desc">Espresso, chocolate, milk</div></div><div class="price">$5.50</div></div>
+
+        <h3 style="color:#6f4e37; margin:30px 0 15px;">Brewed & Filter</h3>
+        <div class="menu-item"><div><div class="name">House Drip</div><div class="desc">Our daily blend</div></div><div class="price">$3.25</div></div>
+        <div class="menu-item"><div><div class="name">Pour-Over</div><div class="desc">Single-origin, made to order</div></div><div class="price">$5.50</div></div>
+        <div class="menu-item"><div><div class="name">Cold Brew</div><div class="desc">Smooth, 18-hour steep</div></div><div class="price">$4.75</div></div>
+
+        <h3 style="color:#6f4e37; margin:30px 0 15px;">Bites</h3>
+        <div class="menu-item"><div><div class="name">Butter Croissant</div><div class="desc">Flaky and golden</div></div><div class="price">$3.75</div></div>
+        <div class="menu-item"><div><div class="name">Banana Bread</div><div class="desc">House-baked</div></div><div class="price">$4.00</div></div>
+        <div class="menu-item"><div><div class="name">Avocado Toast</div><div class="desc">Sourdough, chili, lemon</div></div><div class="price">$8.50</div></div>
       </div>
     </section>
-  </main>
+  </div>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="logo-icon">☕</span>
-        <span>Harbor Roast Coffee</span>
-      </div>
-      <p class="footer-note">Crafted with care · Original design · Free to use and modify</p>
-      <p class="footer-copy">&copy; <span id="year"></span> Harbor Roast Coffee. All rights reserved for this original design.</p>
-    </div>
-  </footer>
-
-  <script src="js/script.js"></script>
-</body>
-</html>
-
-============================================================
-FILE: menu.html
-============================================================
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Menu at Harbor Roast Coffee – espresso drinks, pour-overs, tea, and light bites.">
-  <title>Harbor Roast Coffee | Menu</title>
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
-</head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="logo">
-        <span class="logo-icon">☕</span>
-        <span class="logo-text">Harbor Roast</span>
-      </a>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav">
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="menu.html" class="active">Menu</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="page-hero">
-      <div class="container">
-        <h1>Our Menu</h1>
-        <p>Everything is made to order. Ask about today’s single-origin pour-over.</p>
+  <!-- ABOUT -->
+  <div id="about" class="page">
+    <section class="hero" style="padding: 50px 20px;">
+      <h1>Our Story</h1>
+      <p>From a small roastery to a neighborhood gathering place</p>
+    </section>
+    <section>
+      <div class="container about-text">
+        <p style="margin-bottom:20px;">
+          Harbor Roast began with a simple idea: coffee should taste like the place it came from and the care that went into it. We roast every week in small batches and serve drinks the way we would want them ourselves — balanced, clean, and never rushed.
+        </p>
+        <p>
+          Whether you stop in for a quick espresso or settle in with a pour-over and a book, we’re glad you’re here.
+        </p>
       </div>
     </section>
+  </div>
 
-    <section class="menu-section">
-      <div class="container">
-        <div class="menu-category">
-          <h2>Espresso Bar</h2>
-          <ul class="menu-list">
-            <li>
-              <div class="item-info">
-                <span class="item-name">Espresso</span>
-                <span class="item-desc">Double shot, rich and balanced</span>
-              </div>
-              <span class="item-price">$3.50</span>
-            </li>
-            <li>
-              <div class="item-info">
-                <span class="item-name">Americano</span>
-                <span class="item-desc">Espresso + hot water</span>
-              </div>
-              <span class="item-price">$4.00</span>
-            </li>
-            <li>
-              <div class="item-info">
-                <span class="item-name">Cappuccino</span>
-                <span class="item-desc">Equal parts espresso, steamed milk, foam</span>
-              </div>
-              <span class="item-price">$4.75</span>
-            </li>
-            <li>
-              <div class="item-info">
-                <span class="item-name">Latte</span>
-                <span class="item-desc">Espresso with silky steamed milk</span>
-              </div>
-              <span class="item-price">$5.00</span>
-            </li>
-            <li>
-              <div class="item-info">
-                <span class="item-name">Harbor Fog Latte</span>
-                <span class="item-desc">Oat milk, vanilla, sea salt</span>
-              </div>
-              <span class="item-price">$5.75</span>
-            </li>
-            <li>
-              <div class="item-info">
-                <span class="item-name">Mocha</span>
-                <span class="item-desc">Espresso, chocolate, steamed milk</span>
-              </div>
-              <span class="item-price">$5.50</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="menu-category">
-          <h2>Brewed & Filter</h2>
-          <ul class="menu-list">
-            <li>
-              <div class="item-info">
-                <span class="item-name">House Drip</span>
-                <span class="item-desc">Our daily blend, always fresh</span>
-              </div>
-              <span class="item-price">$3.25</span>
-            </li>
-            <li>
-              <div class="item-info">
-                <span class="item-name">Pour-Over</span>
-                <span class="item-desc">Single-origin, made to order</span>
-              </div>
-              <span class="item-price">$5.50</span>
-            </li>
-            <li>
-              <div class="item-info">
-                <span class="item-name">Cold Brew</span>
-                <span class="item-desc">Smooth, 18-hour steep</span>
-              </div>
-              <span class="item-price">$4.75</span>
-            </li>
-            <li>
-              <div class="item-info">
-                <span class="item-name">Iced Latte</span>
-                <span class="item-desc">Espresso over ice with milk of choice</span>
-              </div>
-              <span class="item-price">$5.25</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="menu-category">
-          <h2>Tea & Other</h2>
-          <ul class="menu-list">
-            <li>
-              <div class="item-info">
-                <span class="item-name">Chai Latte</span>
-                <span class="item-desc">Spiced tea with steamed milk</span>
-              </div>
-              <span class="item-price">$4.75</span>
-            </li>
-            <li>
-              <div class="item-info">
-                <span class="item-name">Matcha Latte</span>
-                <span class="item-desc">Ceremonial grade matcha</span>
-              </div>
-              <span class="item-price">$5.50</span>
-            </li>
-            <li>
-              <div class="item-info">
-                <span class="item-name">Hot Chocolate</span>
-                <span class="item-desc">Rich cocoa, steamed milk</span>
-              </div>
-              <span class="item-price">$4.25</span>
-            </li>
-            <li>
-              <div class="item-info">
-                <span class="item-name">Herbal Tea</span>
-                <span class="item-desc">Ask for today’s selection</span>
-              </div>
-              <span class="item-price">$3.50</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="menu-category">
-          <h2>Bites</h2>
-          <ul class="menu-list">
-            <li>
-              <div class="item-info">
-                <span class="item-name">Butter Croissant</span>
-                <span class="item-desc">Flaky and golden</span>
-              </div>
-              <span class="item-price">$3.75</span>
-            </li>
-            <li>
-              <div class="item-info">
-                <span class="item-name">Banana Bread</span>
-                <span class="item-desc">House-baked, thick slice</span>
-              </div>
-              <span class="item-price">$4.00</span>
-            </li>
-            <li>
-              <div class="item-info">
-                <span class="item-name">Avocado Toast</span>
-                <span class="item-desc">Sourdough, chili flakes, lemon</span>
-              </div>
-              <span class="item-price">$8.50</span>
-            </li>
-            <li>
-              <div class="item-info">
-                <span class="item-name">Seasonal Pastry</span>
-                <span class="item-desc">Rotates weekly</span>
-              </div>
-              <span class="item-price">$4.50</span>
-            </li>
-          </ul>
-        </div>
-
-        <p class="menu-note">Milk alternatives: oat, almond, soy (+$0.75). All prices in USD. Menu subject to seasonal changes.</p>
-      </div>
+  <!-- CONTACT -->
+  <div id="contact" class="page">
+    <section class="hero" style="padding: 50px 20px;">
+      <h1>Visit & Contact</h1>
+      <p>We would love to see you</p>
     </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="logo-icon">☕</span>
-        <span>Harbor Roast Coffee</span>
-      </div>
-      <p class="footer-note">Crafted with care · Original design · Free to use and modify</p>
-      <p class="footer-copy">&copy; <span id="year"></span> Harbor Roast Coffee. All rights reserved for this original design.</p>
-    </div>
-  </footer>
-
-  <script src="js/script.js"></script>
-</body>
-</html>
-
-============================================================
-FILE: about.html
-============================================================
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="About Harbor Roast Coffee – our story, roasting approach, and values.">
-  <title>Harbor Roast Coffee | About</title>
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
-</head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="logo">
-        <span class="logo-icon">☕</span>
-        <span class="logo-text">Harbor Roast</span>
-      </a>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav">
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="menu.html">Menu</a></li>
-          <li><a href="about.html" class="active">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="page-hero">
-      <div class="container">
-        <h1>Our Story</h1>
-        <p>From a small roastery to a neighborhood gathering place.</p>
-      </div>
-    </section>
-
-    <section class="about-content">
-      <div class="container">
-        <div class="about-block">
-          <h2>How It Started</h2>
-          <p>
-            Harbor Roast began with a simple idea: coffee should taste like the place it came from
-            and the care that went into it. We started roasting in a tiny shared kitchen, selling
-            bags at local markets, and slowly built a following of people who noticed the difference
-            between a fresh roast and something that had been sitting on a shelf for months.
-          </p>
-          <p>
-            Today we roast every week in small batches, source beans with clear origins, and serve
-            drinks the way we would want them ourselves—balanced, clean, and never rushed.
-          </p>
-        </div>
-
-        <div class="about-block">
-          <h2>How We Roast</h2>
-          <p>
-            We roast for clarity rather than heavy darkness. Most of our coffees sit in the medium
-            range so the natural sweetness and origin character can shine. Every batch is cupped
-            before it reaches the café so we know exactly how it will taste in the cup.
-          </p>
-          <p>
-            We keep roast dates visible on every bag. Coffee is at its best in the first few weeks
-            after roasting, and we want you to enjoy it at its peak.
-          </p>
-        </div>
-
-        <div class="about-block">
-          <h2>What We Value</h2>
-          <ul class="values-list">
-            <li><strong>Transparency</strong> — We share origin, process, and roast date.</li>
-            <li><strong>Consistency</strong> — The same care goes into every bag and every drink.</li>
-            <li><strong>Community</strong> — The café is a place to work, meet, or simply pause.</li>
-            <li><strong>Respect for the bean</strong> — Good coffee starts long before it reaches us.</li>
-          </ul>
-        </div>
-
-        <div class="about-block">
-          <h2>Visit Us</h2>
-          <p>
-            Whether you stop in for a quick espresso or settle in with a pour-over and a book,
-            we are glad you are here. Ask us about the current single-origin or the story behind
-            any drink on the menu—we love talking about coffee.
-          </p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="logo-icon">☕</span>
-        <span>Harbor Roast Coffee</span>
-      </div>
-      <p class="footer-note">Crafted with care · Original design · Free to use and modify</p>
-      <p class="footer-copy">&copy; <span id="year"></span> Harbor Roast Coffee. All rights reserved for this original design.</p>
-    </div>
-  </footer>
-
-  <script src="js/script.js"></script>
-</body>
-</html>
-
-============================================================
-FILE: contact.html
-============================================================
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Contact Harbor Roast Coffee – location, hours, and a simple message form.">
-  <title>Harbor Roast Coffee | Contact</title>
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
-</head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="logo">
-        <span class="logo-icon">☕</span>
-        <span class="logo-text">Harbor Roast</span>
-      </a>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav">
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="menu.html">Menu</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html" class="active">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="page-hero">
-      <div class="container">
-        <h1>Visit & Contact</h1>
-        <p>We would love to see you. Drop by or send a message.</p>
-      </div>
-    </section>
-
-    <section class="contact-section">
+    <section>
       <div class="container contact-grid">
-        <div class="contact-info">
-          <h2>Location & Hours</h2>
-          <div class="info-block">
-            <h3>Address</h3>
-            <p>
-              142 Harbor Lane<br>
-              Seaside District<br>
-              Portland, OR 97201
-            </p>
-          </div>
-          <div class="info-block">
-            <h3>Hours</h3>
-            <ul class="hours-list">
-              <li><span>Monday – Friday</span> <span>7:00 AM – 6:00 PM</span></li>
-              <li><span>Saturday</span> <span>8:00 AM – 5:00 PM</span></li>
-              <li><span>Sunday</span> <span>8:00 AM – 4:00 PM</span></li>
-            </ul>
-          </div>
-          <div class="info-block">
-            <h3>Phone & Email</h3>
-            <p>
-              <a href="tel:+15035550123">(503) 555-0123</a><br>
-              <a href="mailto:hello@harborroast.example">hello@harborroast.example</a>
-            </p>
-            <p class="small-note">This is a demo site. Replace with your real contact details.</p>
-          </div>
+        <div class="info">
+          <h3>Address</h3>
+          <p>142 Harbor Lane<br>Portland, OR 97201</p><br>
+          <h3>Hours</h3>
+          <p>Mon–Fri: 7:00 AM – 6:00 PM<br>
+             Sat: 8:00 AM – 5:00 PM<br>
+             Sun: 8:00 AM – 4:00 PM</p><br>
+          <h3>Phone</h3>
+          <p>(503) 555-0123</p>
         </div>
-
-        <div class="contact-form-wrap">
-          <h2>Send a Message</h2>
-          <form id="contact-form" class="contact-form" novalidate>
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" required placeholder="Your name">
-              <span class="error-msg" data-for="name"></span>
-            </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" required placeholder="you@example.com">
-              <span class="error-msg" data-for="email"></span>
-            </div>
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" rows="5" required placeholder="How can we help?"></textarea>
-              <span class="error-msg" data-for="message"></span>
-            </div>
-            <button type="submit" class="btn btn-primary">Send Message</button>
-            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        <div>
+          <form onsubmit="alert('Thank you! Message sent (demo only)'); return false;">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="5" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
           </form>
         </div>
       </div>
     </section>
-  </main>
+  </div>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="logo-icon">☕</span>
-        <span>Harbor Roast Coffee</span>
-      </div>
-      <p class="footer-note">Crafted with care · Original design · Free to use and modify</p>
-      <p class="footer-copy">&copy; <span id="year"></span> Harbor Roast Coffee. All rights reserved for this original design.</p>
-    </div>
+  <footer>
+    <p>☕ Harbor Roast Coffee</p>
+    <p style="font-size:0.85rem; opacity:0.7; margin-top:8px;">Free to use · Original design</p>
   </footer>
 
-  <script src="js/script.js"></script>
+  <script>
+    function show(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(page).classList.add('active');
+
+      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+      document.getElementById('nav-' + page).classList.add('active');
+
+      window.scrollTo(0, 0);
+    }
+  </script>
 </body>
 </html>
-
-============================================================
-FILE: css/styles.css
-============================================================
-:root {
-  --color-bg: #faf7f2;
-  --color-surface: #ffffff;
-  --color-text: #2c2418;
-  --color-text-muted: #6b5e4e;
-  --color-primary: #6f4e37;
-  --color-primary-dark: #4a3424;
-  --color-accent: #c4a484;
-  --color-border: #e8dfd4;
-  --color-hero-overlay: rgba(44, 36, 24, 0.55);
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --radius: 12px;
-  --shadow: 0 4px 20px rgba(44, 36, 24, 0.08);
-  --transition: 0.2s ease;
-  --max-width: 1100px;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: var(--font-sans);
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  line-height: 1.6;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-img {
-  max-width: 100%;
-  display: block;
-}
-
-a {
-  color: var(--color-primary);
-  text-decoration: none;
-  transition: color var(--transition);
-}
-
-a:hover {
-  color: var(--color-primary-dark);
-}
-
-ul {
-  list-style: none;
-}
-
-.container {
-  width: 100%;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 0 1.25rem;
-}
-
-.site-header {
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 64px;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 700;
-  font-size: 1.25rem;
-  color: var(--color-text);
-}
-
-.logo:hover {
-  color: var(--color-primary);
-}
-
-.logo-icon {
-  font-size: 1.5rem;
-}
-
-.main-nav ul {
-  display: flex;
-  gap: 1.75rem;
-}
-
-.main-nav a {
-  color: var(--color-text-muted);
-  font-weight: 500;
-  font-size: 0.95rem;
-  position: relative;
-}
-
-.main-nav a:hover,
-.main-nav a.active {
-  color: var(--color-primary);
-}
-
-.main-nav a.active::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 100%;
-  height: 2px;
-  background: var(--color-primary);
-  border-radius: 1px;
-}
-
-.nav-toggle {
-  display: none;
-  background: none;
-  border: none;
-  cursor: pointer;
-  width: 28px;
-  height: 22px;
-  position: relative;
-}
-
-.nav-toggle span {
-  display: block;
-  width: 100%;
-  height: 2px;
-  background: var(--color-text);
-  position: absolute;
-  left: 0;
-  transition: var(--transition);
-}
-
-.nav-toggle span:nth-child(1) { top: 0; }
-.nav-toggle span:nth-child(2) { top: 10px; }
-.nav-toggle span:nth-child(3) { top: 20px; }
-
-.nav-toggle[aria-expanded="true"] span:nth-child(1) {
-  top: 10px;
-  transform: rotate(45deg);
-}
-.nav-toggle[aria-expanded="true"] span:nth-child(2) {
-  opacity: 0;
-}
-.nav-toggle[aria-expanded="true"] span:nth-child(3) {
-  top: 10px;
-  transform: rotate(-45deg);
-}
-
-.btn {
-  display: inline-block;
-  padding: 0.75rem 1.5rem;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  border: 2px solid transparent;
-  cursor: pointer;
-  transition: background var(--transition), color var(--transition), border-color var(--transition);
-  text-align: center;
-}
-
-.btn-primary {
-  background: var(--color-primary);
-  color: #fff;
-}
-
-.btn-primary:hover {
-  background: var(--color-primary-dark);
-  color: #fff;
-}
-
-.btn-outline {
-  background: transparent;
-  border-color: #fff;
-  color: #fff;
-}
-
-.btn-outline:hover {
-  background: #fff;
-  color: var(--color-primary);
-}
-
-.hero {
-  background: linear-gradient(var(--color-hero-overlay), var(--color-hero-overlay)),
-              linear-gradient(135deg, #5c4033 0%, #8b6f47 50%, #a67c52 100%);
-  color: #fff;
-  padding: 5.5rem 0 6rem;
-  text-align: center;
-}
-
-.hero h1 {
-  font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 700;
-  margin-bottom: 0.75rem;
-  line-height: 1.2;
-}
-
-.hero p {
-  font-size: 1.15rem;
-  opacity: 0.95;
-  max-width: 480px;
-  margin: 0 auto 1.75rem;
-}
-
-.hero-actions {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.features {
-  padding: 4rem 0;
-}
-
-.section-title {
-  text-align: center;
-  font-size: 1.75rem;
-  margin-bottom: 2.5rem;
-  color: var(--color-text);
-}
-
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.75rem;
-}
-
-.feature-card {
-  background: var(--color-surface);
-  padding: 1.75rem;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  text-align: center;
-  transition: transform var(--transition);
-}
-
-.feature-card:hover {
-  transform: translateY(-4px);
-}
-
-.feature-icon {
-  font-size: 2.25rem;
-  margin-bottom: 0.75rem;
-}
-
-.feature-card h3 {
-  font-size: 1.15rem;
-  margin-bottom: 0.5rem;
-}
-
-.feature-card p {
-  color: var(--color-text-muted);
-  font-size: 0.95rem;
-}
-
-.highlight {
-  background: var(--color-surface);
-  padding: 4rem 0;
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.highlight-inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  align-items: center;
-}
-
-.highlight-text h2 {
-  font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-primary);
-  margin-bottom: 0.5rem;
-}
-
-.highlight-name {
-  font-size: 1.75rem;
-  font-weight: 700;
-  margin-bottom: 0.75rem;
-}
-
-.highlight-text p {
-  color: var(--color-text-muted);
-  margin-bottom: 1.5rem;
-}
-
-.highlight-visual {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.coffee-cup {
-  position: relative;
-  width: 120px;
-  height: 140px;
-}
-
-.cup-body {
-  width: 90px;
-  height: 100px;
-  background: linear-gradient(180deg, #f5e6d3 0%, #e8d4b8 100%);
-  border: 4px solid var(--color-primary);
-  border-radius: 0 0 20px 20px;
-  position: relative;
-  margin: 0 auto;
-}
-
-.cup-body::before {
-  content: "";
-  position: absolute;
-  top: 12px;
-  left: 10px;
-  right: 10px;
-  height: 50px;
-  background: #6f4e37;
-  border-radius: 4px;
-}
-
-.cup-handle {
-  position: absolute;
-  right: 0;
-  top: 30px;
-  width: 28px;
-  height: 40px;
-  border: 4px solid var(--color-primary);
-  border-left: none;
-  border-radius: 0 16px 16px 0;
-}
-
-.steam {
-  position: absolute;
-  top: -20px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 40px;
-  height: 20px;
-}
-
-.steam::before,
-.steam::after {
-  content: "";
-  position: absolute;
-  width: 8px;
-  height: 18px;
-  border: 2px solid rgba(111, 78, 55, 0.4);
-  border-radius: 50%;
-  animation: steam 2s ease-in-out infinite;
-}
-
-.steam::before { left: 5px; animation-delay: 0s; }
-.steam::after { right: 5px; animation-delay: 0.6s; }
-
-@keyframes steam {
-  0%, 100% { opacity: 0.3; transform: translateY(0); }
-  50% { opacity: 0.7; transform: translateY(-8px); }
-}
-
-.cta {
-  padding: 4rem 0;
-  text-align: center;
-  background: linear-gradient(135deg, #6f4e37, #4a3424);
-  color: #fff;
-}
-
-.cta h2 {
-  font-size: 1.75rem;
-  margin-bottom: 0.5rem;
-}
-
-.cta p {
-  opacity: 0.9;
-  margin-bottom: 1.5rem;
-}
-
-.cta .btn-primary {
-  background: #fff;
-  color: var(--color-primary);
-}
-
-.cta .btn-primary:hover {
-  background: var(--color-accent);
-  color: var(--color-text);
-}
-
-.page-hero {
-  background: linear-gradient(135deg, #5c4033, #8b6f47);
-  color: #fff;
-  padding: 3.5rem 0;
-  text-align: center;
-}
-
-.page-hero h1 {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  margin-bottom: 0.5rem;
-}
-
-.page-hero p {
-  opacity: 0.9;
-  font-size: 1.05rem;
-}
-
-.menu-section {
-  padding: 3.5rem 0 4rem;
-}
-
-.menu-category {
-  margin-bottom: 2.75rem;
-}
-
-.menu-category h2 {
-  font-size: 1.35rem;
-  color: var(--color-primary);
-  margin-bottom: 1rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 2px solid var(--color-accent);
-  display: inline-block;
-}
-
-.menu-list li {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: 0.9rem 0;
-  border-bottom: 1px dashed var(--color-border);
-}
-
-.menu-list li:last-child {
-  border-bottom: none;
-}
-
-.item-name {
-  font-weight: 600;
-  display: block;
-}
-
-.item-desc {
-  font-size: 0.9rem;
-  color: var(--color-text-muted);
-}
-
-.item-price {
-  font-weight: 600;
-  color: var(--color-primary);
-  white-space: nowrap;
-}
-
-.menu-note {
-  margin-top: 2rem;
-  font-size: 0.9rem;
-  color: var(--color-text-muted);
-  text-align: center;
-}
-
-.about-content {
-  padding: 3.5rem 0 4rem;
-}
-
-.about-block {
-  max-width: 680px;
-  margin: 0 auto 2.5rem;
-}
-
-.about-block h2 {
-  font-size: 1.35rem;
-  color: var(--color-primary);
-  margin-bottom: 0.75rem;
-}
-
-.about-block p {
-  color: var(--color-text-muted);
-  margin-bottom: 1rem;
-}
-
-.values-list {
-  margin-top: 0.75rem;
-}
-
-.values-list li {
-  padding: 0.5rem 0;
-  padding-left: 1.25rem;
-  position: relative;
-  color: var(--color-text-muted);
-}
-
-.values-list li::before {
-  content: "•";
-  position: absolute;
-  left: 0;
-  color: var(--color-primary);
-  font-weight: bold;
-}
-
-.values-list strong {
-  color: var(--color-text);
-}
-
-.contact-section {
-  padding: 3.5rem 0 4rem;
-}
-
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-}
-
-.contact-info h2,
-.contact-form-wrap h2 {
-  font-size: 1.35rem;
-  margin-bottom: 1.5rem;
-  color: var(--color-primary);
-}
-
-.info-block {
-  margin-bottom: 1.75rem;
-}
-
-.info-block h3 {
-  font-size: 0.95rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--color-text-muted);
-  margin-bottom: 0.4rem;
-}
-
-.info-block p,
-.hours-list {
-  color: var(--color-text);
-}
-
-.hours-list li {
-  display: flex;
-  justify-content: space-between;
-  max-width: 280px;
-  padding: 0.25rem 0;
-}
-
-.small-note {
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
-  margin-top: 0.5rem;
-}
-
-.contact-form .form-group {
-  margin-bottom: 1.25rem;
-}
-
-.contact-form label {
-  display: block;
-  font-weight: 500;
-  margin-bottom: 0.35rem;
-  font-size: 0.95rem;
-}
-
-.contact-form input,
-.contact-form textarea {
-  width: 100%;
-  padding: 0.7rem 0.9rem;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  font-family: inherit;
-  font-size: 1rem;
-  background: var(--color-surface);
-  transition: border-color var(--transition);
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus {
-  outline: none;
-  border-color: var(--color-primary);
-}
-
-.contact-form input.error,
-.contact-form textarea.error {
-  border-color: #c0392b;
-}
-
-.error-msg {
-  display: block;
-  font-size: 0.85rem;
-  color: #c0392b;
-  margin-top: 0.25rem;
-  min-height: 1.1em;
-}
-
-.form-status {
-  margin-top: 1rem;
-  font-size: 0.95rem;
-}
-
-.form-status.success {
-  color: #1e7a3a;
-}
-
-.form-status.error {
-  color: #c0392b;
-}
-
-.site-footer {
-  margin-top: auto;
-  background: var(--color-text);
-  color: #e8dfd4;
-  padding: 2rem 0;
-  text-align: center;
-}
-
-.footer-brand {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-
-.footer-note {
-  font-size: 0.85rem;
-  opacity: 0.8;
-  margin-bottom: 0.35rem;
-}
-
-.footer-copy {
-  font-size: 0.8rem;
-  opacity: 0.6;
-}
-
-@media (max-width: 768px) {
-  .nav-toggle {
-    display: block;
-  }
-
-  .main-nav {
-    position: absolute;
-    top: 64px;
-    left: 0;
-    right: 0;
-    background: var(--color-surface);
-    border-bottom: 1px solid var(--color-border);
-    padding: 1rem 0;
-    display: none;
-  }
-
-  .main-nav.open {
-    display: block;
-  }
-
-  .main-nav ul {
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .main-nav a.active::after {
-    display: none;
-  }
-
-  .highlight-inner {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-
-  .highlight-visual {
-    order: -1;
-  }
-
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero {
-    padding: 4rem 0 4.5rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .hero-actions {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .btn {
-    width: 100%;
-    max-width: 240px;
-  }
-}
-
-============================================================
-FILE: js/script.js
-============================================================
-(function () {
-  "use strict";
-
-  const yearEl = document.getElementById("year");
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
-  }
-
-  const toggle = document.querySelector(".nav-toggle");
-  const nav = document.querySelector(".main-nav");
-
-  if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      const isOpen = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-    });
-
-    nav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-      });
-    });
-  }
-
-  const form = document.getElementById("contact-form");
-  if (form) {
-    const status = document.getElementById("form-status");
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-
-      form.querySelectorAll(".error").forEach(function (el) {
-        el.classList.remove("error");
-      });
-      form.querySelectorAll(".error-msg").forEach(function (el) {
-        el.textContent = "";
-      });
-      if (status) {
-        status.textContent = "";
-        status.className = "form-status";
-      }
-
-      let valid = true;
-      const name = form.querySelector("#name");
-      const email = form.querySelector("#email");
-      const message = form.querySelector("#message");
-
-      if (!name.value.trim()) {
-        showError(name, "Please enter your name.");
-        valid = false;
-      }
-
-      if (!email.value.trim()) {
-        showError(email, "Please enter your email.");
-        valid = false;
-      } else if (!isValidEmail(email.value.trim())) {
-        showError(email, "Please enter a valid email address.");
-        valid = false;
-      }
-
-      if (!message.value.trim()) {
-        showError(message, "Please enter a message.");
-        valid = false;
-      }
-
-      if (!valid) return;
-
-      if (status) {
-        status.textContent =
-          "Thanks! Your message has been recorded (demo only – no email was sent).";
-        status.classList.add("success");
-      }
-      form.reset();
-    });
-  }
-
-  function showError(input, msg) {
-    input.classList.add("error");
-    const errorEl = form.querySelector('.error-msg[data-for="' + input.id + '"]');
-    if (errorEl) errorEl.textContent = msg;
-  }
-
-  function isValidEmail(value) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-  }
-})();
-
-============================================================
-FILE: README.md
-============================================================
-# Harbor Roast Coffee – Website
-
-A clean, original, fully responsive static website for a fictional coffee shop.  
-Built with plain HTML, CSS, and vanilla JavaScript. No frameworks, no build step.
-
-**Free to use, modify, and publish** (MIT License).
-
-## How to run
-
-Just open `index.html` in your browser.
-
-## Deploy to GitHub Pages
-
-1. Push this folder to a GitHub repository
-2. Go to Settings → Pages → Deploy from branch `main`
-3. Your site will be live at `https://YOUR_USERNAME.github.io/YOUR_REPO/`
-
-============================================================
-FILE: LICENSE
-============================================================
-MIT License
-
-Copyright (c) 2026 Harbor Roast Coffee (demo project)
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-============================================================
-FILE: .gitignore
-============================================================
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
-*.swp
-*.log
-.env
